@@ -9,10 +9,18 @@ import {
   saveConversation,
   saveNode,
 } from "./storage";
-import type { Branch, Conversation, MessageNode } from "./types";
+import type { Branch, Conversation, MessageNode, ProviderId } from "./types";
 
-export async function startConversation(firstQuery: string) {
-  const conversation = createConversation(firstQuery.slice(0, 50));
+export async function startConversation(
+  firstQuery: string,
+  provider: ProviderId,
+  model: string,
+) {
+  const conversation = createConversation(
+    firstQuery.slice(0, 50),
+    provider,
+    model,
+  );
 
   const rootNode = createMessageNode(conversation.id, null, "user", firstQuery);
   const branch = createBranch(conversation.id, null, rootNode.id, 1, "Main ");

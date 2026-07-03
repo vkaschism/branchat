@@ -1,5 +1,5 @@
 export type MessageRole = "user" | "assistant" | "system";
-
+export type ProviderId = "openai" | "anthropic";
 export interface MessageNode {
   id: string;
 
@@ -16,6 +16,10 @@ export interface MessageNode {
 
 export interface Conversation {
   id: string;
+
+  provider: ProviderId;
+
+  model: string;
 
   title: string;
 

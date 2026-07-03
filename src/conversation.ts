@@ -1,8 +1,14 @@
-import type { Branch, Conversation, MessageNode } from "./types";
+import type { Branch, Conversation, MessageNode, ProviderId } from "./types";
 
-export function createConversation(title: string): Conversation {
+export function createConversation(
+  title: string,
+  provider: ProviderId,
+  model: string,
+): Conversation {
   return {
     id: crypto.randomUUID(),
+    provider,
+    model,
     title,
     rootNodeId: "",
     currentBranchId: "",
